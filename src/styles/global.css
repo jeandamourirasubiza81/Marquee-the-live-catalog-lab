@@ -202,6 +202,32 @@ input:focus {
 }
 .dialog { width: min(460px, 100%); display: grid; gap: 12px; padding: 22px; }
 
+.genre-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.genre-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background: #fffdf8;
+  border: 1px solid #e6dccb;
+  border-radius: 20px;
+  color: #6d6458;
+  font-size: 13px;
+}
+
+.genre-count strong {
+  color: #1b5e45;
+  font-weight: 800;
+}
+
+
+
 @media (max-width: 720px) {
   .intro h1 { font-size: 42px; }
   .live-head, .toolbar { align-items: stretch; }

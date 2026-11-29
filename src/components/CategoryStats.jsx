@@ -24,14 +24,11 @@ export function CategoryStats({ movies }) {
 
   return (
     <div className="genre-counts">
-      <p className="quiet">
-        {sortedGenres.map(([genre, count]) => (
-          <span key={genre}>
-            {genre}: <strong>{count}</strong>
-            {" · "}
-          </span>
-        ))}
-      </p>
+      {sortedGenres.map(([genre, count]) => (
+        <span className="genre-count" key={genre}>
+          {genre}: <strong>{count}</strong>
+        </span>
+      ))}
     </div>
   );
 }
