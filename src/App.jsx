@@ -28,17 +28,22 @@ export default function App() {
 
   const { sorted, key, choose } = useSort(products);
 
+  const safeSorted = Array.isArray(sorted) ? sorted : [];
+
   const {
     page,
     setPage,
     pageCount,
     rows
-  } = usePaging(sorted);
+  } = usePaging(safeSorted);
 
   const [editing, setEditing] = useState(null);
   const [openMovie, setOpenMovie] = useState(null);
 
   const loaded = Array.isArray(products);
+
+  const pageSize = 10;
+  const totalItems = safeSorted.length;
 
   return (
     <AppShell>
@@ -46,7 +51,6 @@ export default function App() {
 
       <main className="page">
 
-        {/* Introduction */}
         <section className="intro">
           <p className="eyebrow">
             Integration lab
@@ -63,16 +67,13 @@ export default function App() {
           </p>
         </section>
 
-        {/* Error message */}
         <ErrorNote message={error} />
 
-        {/* Movie details */}
         <MovieDetail
           movie={openMovie}
           onClose={() => setOpenMovie(null)}
         />
 
-        {/* Static preview */}
         {loaded ? null : (
           <StaticPreview
             onEdit={setEditing}
@@ -80,7 +81,6 @@ export default function App() {
           />
         )}
 
-        {/* Live catalog */}
         <section className="live">
 
           <div className="live-head">
@@ -96,26 +96,24 @@ export default function App() {
             />
           </div>
 
-          {/* Genre counts */}
-          <CategoryStats movies={sorted} />
+          <CategoryStats movies={safeSorted} />
 
-          {/* Shows table */}
           <CatalogTable
             rows={loaded ? rows : []}
             onEdit={setEditing}
             onOpen={setOpenMovie}
           />
 
-          {/* Pagination */}
           <PaginationBar
             page={page}
             pageCount={pageCount}
             onPage={setPage}
+            pageSize={pageSize}
+            totalItems={totalItems}
           />
 
         </section>
 
-        {/* Add new movie */}
         <MovieForm
           setMovies={setProducts}
           setError={setError}
@@ -125,7 +123,6 @@ export default function App() {
 
       <SiteFooter />
 
-      {/* Edit movie dialog */}
       <EditDialog
         movie={editing}
         onClose={() => setEditing(null)}

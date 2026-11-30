@@ -225,6 +225,18 @@ input:focus {
   color: #1b5e45;
   font-weight: 800;
 }
+.pager {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pagination-buttons {
+  display: flex;
+  gap: 8px;
+}
 
 
 
